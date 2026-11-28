@@ -24,7 +24,7 @@ window.MONTAGE_CONFIG = {
 
   // true  = phủ ảnh theo tông xanh Montage (đồng bộ màu cả quả cầu)
   // false = giữ nguyên màu gốc của ảnh
-  tintBlue: true,
+  tintBlue: false,
 
   projects: [
     {
