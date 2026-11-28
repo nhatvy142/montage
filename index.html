@@ -375,12 +375,13 @@ if (/[?&]preview\b/.test(location.search)) {
 }
 const DUOTONE_BLUE = CFG.tintBlue !== false;
 const ARTS = [tritonArt, animasArt, superArt, locArt, frenzArt, cesArt];
+const ART_BY_NAME = [[/triton/i, tritonArt], [/animas/i, animasArt], [/superbrain/i, superArt], [/lộc|loc/i, locArt], [/frenz/i, frenzArt], [/ces/i, cesArt]];
 const toList = v => Array.isArray(v) ? v : (v ? String(v).split(',') : []);
 let PROJECTS = toList(CFG.projects).filter(p => p && p.title).map((p, i) => ({
   title: String(p.title), meta: String(p.meta || ''),
   roles: toList(p.roles).map(r => String(r).trim()).filter(Boolean),
   images: toList(p.images).map(u => String(u).trim()).filter(Boolean),
-  art: ARTS[i % ARTS.length]()
+  art: (ART_BY_NAME.find(([re]) => re.test(p.title)) || [0, ARTS[i % ARTS.length]])[1]()
 }));
 if (!PROJECTS.length) PROJECTS = [{title:'Montage.', meta:'Portfolio coming soon', roles:[], images:[], art:ARTS[0]()}];
 

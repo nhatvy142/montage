@@ -28,15 +28,51 @@ window.MONTAGE_CONFIG = {
 
   projects: [
     {
-      title:  "Triton Crown",
-      meta:   "Brand film · Phú Mỹ Hưng · 2026",
-      roles:  ["Script development", "AI visual production", "Scene direction"],
-      images: []
+      title:  "Manulife",
+      meta:   "Boundless Tomorrow · Event KV & motion · 2026",
+      roles:  ["Key visual", "Motion design", "LED stage visual"],
+      images: ["work/manulife-1.jpg", "work/manulife-2.jpg"]
+    },
+    {
+      title:  "Castrol CRB Turbomax",
+      meta:   "Hội nghị Tàu Cá 2026 · Event KV & LED · 2026",
+      roles:  ["Key visual", "LED looping video", "Multi-format resize"],
+      images: ["work/castrol-1.jpg", "work/castrol-2.jpg"]
+    },
+    {
+      title:  "FRENZ Brainband",
+      meta:   "Product imagery · Earable Neuroscience",
+      roles:  ["Art direction", "AI product renders", "Lifestyle imagery"],
+      images: ["work/frenz-1.jpg", "work/frenz-2.jpg", "work/frenz-3.jpg"]
+    },
+    {
+      title:  "Concerto SleepSuite",
+      meta:   "3D kit & packaging concept · Earable · 2026",
+      roles:  ["Concept direction", "3D in-case layout", "Prototype planning"],
+      images: ["work/concerto-1.jpg", "work/concerto-2.jpg"]
+    },
+    {
+      title:  "FRENZ Website & Ads",
+      meta:   "Web design · Earable · 2024",
+      roles:  ["Website UI (PC & mobile)", "Ad creatives", "Leaflet & postcard"],
+      images: ["work/frenz-web-1.jpg"]
     },
     {
       title:  "Animas Trio",
-      meta:   "Packaging · Zodiac gift box",
-      roles:  ["Concept", "Hexagonal dieline", "Illustration", "3D mockup"],
+      meta:   "Board game & packaging · Zodiac gift box",
+      roles:  ["Concept", "Hexagonal board art", "Box & dieline", "Production"],
+      images: ["work/animas-1.jpg"]
+    },
+    {
+      title:  "ABCsport",
+      meta:   "Product photography & retouch · Massage chair",
+      roles:  ["Art direction", "Color grading", "Retouch"],
+      images: ["work/abcsport-1.jpg"]
+    },
+    {
+      title:  "Triton Crown",
+      meta:   "Brand film · Phú Mỹ Hưng · 2026",
+      roles:  ["Script development", "AI visual production", "Scene direction"],
       images: []
     },
     {
@@ -49,12 +85,6 @@ window.MONTAGE_CONFIG = {
       title:  "Đường Đua Săn Lộc",
       meta:   "Campaign video · Tết 2027",
       roles:  ["Video production", "Motion & edit", "Story adaptation"],
-      images: []
-    },
-    {
-      title:  "FRENZ Brainband",
-      meta:   "Product imagery · Neurotech",
-      roles:  ["Art direction", "AI product renders", "Prompt design"],
       images: []
     },
     {
