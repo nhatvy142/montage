@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Montage. — Cập nhật dự án</title>
+<title>Montage. · Cập nhật dự án</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@ function render(){
         <input type="text" value="${esc(path)}" title="Đường dẫn ảnh">`;
       const th=im.querySelector('.th'),probe=new Image();
       probe.onload=()=>{th.textContent='';th.style.backgroundImage=`url("${srcOf(path)}")`;};
-      probe.onerror=()=>{th.classList.add('bad');th.textContent='Không thấy ảnh — kiểm tra tên file hoặc up ảnh vào work/';};
+      probe.onerror=()=>{th.classList.add('bad');th.textContent='Không thấy ảnh. Kiểm tra tên file hoặc up ảnh vào work/';};
       probe.src=srcOf(path);
       im.querySelector('input').addEventListener('change',e=>{p.images[j]=e.target.value.trim();if(!p.images[j])p.images.splice(j,1);save();render();});
       im.querySelector('[data-b=rm]').onclick=()=>{p.images.splice(j,1);save();render();};
@@ -168,7 +168,7 @@ function render(){
     const addFiles=files=>{[...files].filter(f=>f.type.startsWith('image/')).forEach(f=>{
       const path='work/'+slug(f.name);localFiles[path]={url:URL.createObjectURL(f),file:f};
       if(!p.images.includes(path))p.images.push(path);
-      if(f.size>600*1024)toast(`"${f.name}" hơi nặng (${(f.size/1024|0)}KB) — nên nén dưới 300KB`);
+      if(f.size>600*1024)toast(`"${f.name}" hơi nặng (${(f.size/1024|0)}KB), nên nén dưới 300KB`);
     });save();render();};
     drop.querySelector('input').onchange=e=>addFiles(e.target.files);
     drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
@@ -194,7 +194,7 @@ function buildJS(){
       images: [${p.images.map(J).join(', ')}]
     }`).join(',\n');
   return `/* =============================================================
-   ✏️  DỰ ÁN CỦA MONTAGE — CẬP NHẬT Ở ĐÂY
+   ✏️  DỰ ÁN CỦA MONTAGE · CẬP NHẬT Ở ĐÂY
    -------------------------------------------------------------
    File này quyết định các hình trên QUẢ CẦU (Universe) và phần
    SELECTED WORK. Không cần đụng vào index.html.
@@ -231,7 +231,7 @@ function renderCode(){
   $('#code').value=buildJS();
   const pending=Object.keys(localFiles).filter(k=>state.projects.some(p=>p.images.includes(k)));
   $('#uplBox').innerHTML=pending.length
-    ? `<b>① Up ${pending.length} ảnh mới vào thư mục work/</b> — dùng nút “Tải ảnh đã đổi tên” để có đúng tên file:<ul>${pending.map(k=>`<li><code>${esc(k)}</code></li>`).join('')}</ul>
+    ? `<b>① Up ${pending.length} ảnh mới vào thư mục work/</b>: dùng nút “Tải ảnh đã đổi tên” để có đúng tên file:<ul>${pending.map(k=>`<li><code>${esc(k)}</code></li>`).join('')}</ul>
        <div style="margin-top:8px"><button id="dlImgs">⬇ Tải ảnh đã đổi tên</button></div>
        <div style="margin-top:10px"><b>② Thay file projects.js</b> bằng file tải từ nút “Tải projects.js” (hoặc dán code bên dưới).</div>`
     : `<b>① Ảnh:</b> tất cả ảnh đang dùng đã có sẵn trên trang (hoặc đang để hình minh hoạ tạm).<br><b>② Thay file projects.js</b> bằng file tải từ nút “Tải projects.js” (hoặc dán code bên dưới).`;
@@ -247,7 +247,7 @@ $('#copy').onclick=()=>{navigator.clipboard.writeText(buildJS()).then(()=>toast(
 $('#reset').onclick=()=>{if(confirm('Bỏ bản nháp và tải lại nội dung đang có trên trang?')){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}load();render();toast('Đã tải lại từ projects.js');}};
 $('#preview').onclick=()=>{
   const cfg={tintBlue:state.tintBlue,projects:state.projects.filter(p=>p.title.trim()).map(p=>({...p,images:p.images.map(srcOf)}))};
-  try{localStorage.setItem(PREVIEW_KEY,JSON.stringify(cfg));}catch(e){toast('Trình duyệt chặn lưu tạm — không xem thử được');return;}
+  try{localStorage.setItem(PREVIEW_KEY,JSON.stringify(cfg));}catch(e){toast('Trình duyệt chặn lưu tạm, không xem thử được');return;}
   window.open('index.html?preview','montage-preview');
 };
 

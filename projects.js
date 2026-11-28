@@ -1,5 +1,5 @@
 /* =============================================================
-   ✏️  DỰ ÁN CỦA MONTAGE — CẬP NHẬT Ở ĐÂY
+   ✏️  DỰ ÁN CỦA MONTAGE · CẬP NHẬT Ở ĐÂY
    -------------------------------------------------------------
    File này quyết định các hình trên QUẢ CẦU (Universe) và phần
    SELECTED WORK. Không cần đụng vào index.html.
@@ -40,10 +40,22 @@ window.MONTAGE_CONFIG = {
       images: ["work/castrol-1.jpg", "work/castrol-2.jpg"]
     },
     {
-      title:  "FRENZ Brainband",
-      meta:   "Product imagery · Earable Neuroscience",
-      roles:  ["Art direction", "AI product renders", "Lifestyle imagery"],
-      images: ["work/frenz-1.jpg", "work/frenz-2.jpg", "work/frenz-3.jpg"]
+      title:  "FRENZ at CES 2026",
+      meta:   "SuperBrain x Tonino Lamborghini · Best of CES · Jan 2026",
+      roles:  ["Project management", "PR & media tracking", "Event recap content"],
+      images: ["work/ces2026-1.jpg", "work/ces2026-2.jpg"]
+    },
+    {
+      title:  "FRENZ at CES 2025",
+      meta:   "FocusFlow · CES Innovation Award, Digital Health · Jan 2025",
+      roles:  ["Booth standee", "Award visuals", "Event collateral"],
+      images: ["work/ces2025-2.jpg", "work/ces2025-1.jpg"]
+    },
+    {
+      title:  "FRENZ at CES 2023",
+      meta:   "Global launch · CES Innovation Award, Wearables · Jan 2023",
+      roles:  ["Launch key visuals", "Product hero & lifestyle", "CES video assets"],
+      images: ["work/frenz-1.jpg", "work/frenz-2.jpg"]
     },
     {
       title:  "Concerto SleepSuite",
@@ -55,7 +67,7 @@ window.MONTAGE_CONFIG = {
       title:  "FRENZ Website & Ads",
       meta:   "Web design · Earable · 2024",
       roles:  ["Website UI (PC & mobile)", "Ad creatives", "Leaflet & postcard"],
-      images: ["work/frenz-web-1.jpg"]
+      images: ["work/frenz-web-1.jpg", "work/frenz-3.jpg"]
     },
     {
       title:  "Animas Trio",
@@ -85,12 +97,6 @@ window.MONTAGE_CONFIG = {
       title:  "Đường Đua Săn Lộc",
       meta:   "Campaign video · Tết 2027",
       roles:  ["Video production", "Motion & edit", "Story adaptation"],
-      images: []
-    },
-    {
-      title:  "CES 2026",
-      meta:   "Event content · Las Vegas",
-      roles:  ["Social recap", "Press video scripts", "Media tracking"],
       images: []
     }
   ]

@@ -363,14 +363,14 @@ section{position:relative;min-height:100vh;padding:120px clamp(20px,9vw,160px)}
 <script src="projects.js"></script>
 <script>
 /* =========================================================
-   PROJECTS — nội dung nằm trong projects.js (hoặc dùng editor.html)
+   PROJECTS: nội dung nằm trong projects.js (hoặc dùng editor.html)
    ========================================================= */
 let CFG = window.MONTAGE_CONFIG || {};
 /* editor.html → "Xem thử": dùng bản nháp thay cho projects.js */
 if (/[?&]preview\b/.test(location.search)) {
   try { const d = JSON.parse(localStorage.getItem('montage-preview')); if (d) { CFG = d;
     addEventListener('DOMContentLoaded', () => { const b = document.createElement('div');
-      b.textContent = 'Bản xem thử — chưa đăng'; b.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;background:#000d30;color:#e3f5ff;font:600 12px Montserrat,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none';
+      b.textContent = 'Bản xem thử, chưa đăng'; b.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;background:#000d30;color:#e3f5ff;font:600 12px Montserrat,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none';
       document.body.appendChild(b); }); } } catch (e) {}
 }
 const DUOTONE_BLUE = CFG.tintBlue !== false;
@@ -717,7 +717,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();velLoop();
     selIdx=idx;T.el.classList.add('sel');
     oImg.style.backgroundImage=`url(${imgs[T.pi][0]})`;
     document.getElementById('oTitle').textContent=P.title;
-    document.getElementById('oMeta').textContent=P.meta+' — '+P.roles.join(' · ');
+    document.getElementById('oMeta').textContent=P.meta+' · '+P.roles.join(' · ');
     cnt.textContent=pad(T.pi+1)+' / '+pad(N);
     card.style.transition='none';card.style.transform=`rotate(${T.roll}deg)`;
     setBox({left:b.left,top:b.top,width:b.width,height:b.height});
