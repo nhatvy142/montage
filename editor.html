@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Montage. — Cập nhật dự án</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#000d30; --klein:#0024bc; --cobalt:#024cff; --cerulean:#00b1ff; --breeze:#e3f5ff; --paper:#f2faff;
+  --line:#c6eaff; --muted:#4a5a80; --danger:#d4202a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--midnight);font:400 15px/1.5 "Montserrat",system-ui,sans-serif}
+a{color:var(--cobalt)}
+header{background:linear-gradient(120deg,var(--midnight),var(--klein) 45%,var(--cobalt) 75%,var(--cerulean));color:#fff;padding:36px 16px 30px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:-.01em}
+header p{margin:0;opacity:.85;max-width:620px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cobalt);color:#fff;font-size:13px;margin-right:8px}
+.step p{margin:8px 0 0;color:var(--muted);font-size:13.5px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(242,250,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:20px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar .sp{flex:1}
+button,.btn{font:600 13px "Montserrat",sans-serif;border-radius:999px;border:1px solid var(--cobalt);background:#fff;color:var(--cobalt);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.primary{background:var(--cobalt);color:#fff}
+button.primary:hover{background:var(--klein);border-color:var(--klein)}
+button:hover{background:var(--breeze)}
+button.icon{padding:6px 10px;border-color:var(--line);color:var(--midnight)}
+button.danger{border-color:#f3c4c7;color:var(--danger)}
+label.tog{display:inline-flex;gap:8px;align-items:center;font-weight:500;font-size:13.5px;cursor:pointer}
+.proj{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 14px 30px -24px rgba(0,13,48,.5)}
+.proj-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.num{font-weight:700;color:var(--cobalt);font-size:13px;letter-spacing:.08em}
+.proj-head .sp{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.f label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.f input[type=text]{width:100%;font:500 15px "Montserrat",sans-serif;color:var(--midnight);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.f input[type=text]:focus{outline:2px solid var(--cobalt);outline-offset:-1px;background:#fff}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.imgs{display:flex;flex-wrap:wrap;gap:10px}
+.im{position:relative;width:150px}
+.im .th{width:150px;height:112px;border-radius:10px;background:var(--breeze) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;padding:6px;overflow:hidden}
+.im .th.bad{background-image:none!important;border-color:#f3c4c7;color:var(--danger)}
+.im input{width:100%;margin-top:6px;font:500 12px "Montserrat",sans-serif;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--paper);color:var(--midnight)}
+.im .tools{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.im .tools button{padding:2px 7px;font-size:12px;background:rgba(255,255,255,.92);border-color:transparent;color:var(--midnight)}
+.im .cover{position:absolute;top:6px;left:6px;background:var(--cobalt);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;letter-spacing:.05em}
+.im .new{position:absolute;left:6px;top:86px;background:var(--cerulean);color:var(--midnight);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.drop{text-transform:none!important;letter-spacing:0!important;width:150px;height:112px;border:1.5px dashed var(--cerulean);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--cobalt);font-size:12px;font-weight:600;cursor:pointer;padding:8px;background:var(--paper)}
+.drop.over{background:var(--breeze);border-color:var(--cobalt)}
+.add{width:100%;padding:16px;border-style:dashed;justify-content:center;border-radius:16px;font-size:14px}
+.out{margin:28px 0 60px}
+.out h2{font-size:18px;margin:0 0 4px}
+.out p{margin:0 0 12px;color:var(--muted)}
+.upl{background:var(--breeze);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13.5px}
+.upl ul{margin:6px 0 0;padding-left:18px}
+textarea{width:100%;height:260px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--midnight);color:var(--breeze);resize:vertical}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--midnight);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Cập nhật dự án Montage.</h1>
+    <p>Mọi thay đổi ở đây sẽ hiện trên quả cầu (Universe) và phần Selected Work. Bản nháp tự lưu trong trình duyệt này.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="steps">
+    <div class="step"><b>1</b>Điền dự án &amp; thêm ảnh<p>Kéo thả ảnh vào ô xanh. Ảnh ngang, JPG ~1200×900, dưới 300KB là đẹp nhất.</p></div>
+    <div class="step"><b>2</b>Xem thử<p>Bấm <em>Xem thử trên trang</em> để thấy quả cầu với ảnh mới trước khi đăng.</p></div>
+    <div class="step"><b>3</b>Đăng lên GitHub<p>Up ảnh mới vào thư mục <code>work/</code>, rồi thay file <code>projects.js</code> bằng file vừa tải. Trang tự cập nhật sau ~1 phút.</p></div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="tog"><input type="checkbox" id="tint"> Phủ tông xanh Montage lên ảnh</label>
+    <span class="sp"></span>
+    <button id="reset" title="Bỏ bản nháp, tải lại từ projects.js">↺ Bỏ nháp</button>
+    <button id="preview">👁 Xem thử trên trang</button>
+    <button class="primary" id="download">⬇ Tải projects.js</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="list"></div>
+  <button class="add" id="addProj">+ Thêm dự án</button>
+
+  <section class="out">
+    <h2>Đăng lên trang</h2>
+    <p>Làm theo thứ tự dưới đây trên GitHub (repo <code>nhatvy142/montage</code>, nhánh đang chạy trang web).</p>
+    <div class="upl" id="uplBox"></div>
+    <p style="margin-top:14px">Hoặc copy đoạn code này và dán đè toàn bộ nội dung file <code>projects.js</code>:</p>
+    <textarea id="code" readonly></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+      <button id="copy">Copy code</button>
+      <a class="btn" href="https://github.com/nhatvy142/montage/upload/main/work" target="_blank" rel="noopener">Up ảnh vào work/ ↗</a>
+      <a class="btn" href="https://github.com/nhatvy142/montage/edit/main/projects.js" target="_blank" rel="noopener">Sửa projects.js trên GitHub ↗</a>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="projects.js"></script>
+<script>
+const DRAFT_KEY='montage-editor-draft', PREVIEW_KEY='montage-preview';
+const $=s=>document.querySelector(s);
+const localFiles={};            // "work/xyz.jpg" -> {url, file}  (ảnh mới kéo thả, chưa up)
+let state;
+
+function load(){
+  let d=null;
+  try{d=JSON.parse(localStorage.getItem(DRAFT_KEY));}catch(e){}
+  const src=d||window.MONTAGE_CONFIG||{tintBlue:true,projects:[]};
+  state={tintBlue:src.tintBlue!==false,projects:(src.projects||[]).map(p=>({
+    title:p.title||'',meta:p.meta||'',roles:Array.isArray(p.roles)?p.roles.slice():[],images:Array.isArray(p.images)?p.images.slice():[]}))};
+}
+function save(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(state));}catch(e){} renderCode();}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800);}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9.]+/g,'-').replace(/^-+|-+$/g,'');
+const srcOf=path=>localFiles[path]?localFiles[path].url:path;
+
+function render(){
+  $('#tint').checked=state.tintBlue;
+  const L=$('#list');L.innerHTML='';
+  state.projects.forEach((p,i)=>{
+    const el=document.createElement('div');el.className='proj';
+    el.innerHTML=`
+      <div class="proj-head"><span class="num">DỰ ÁN ${String(i+1).padStart(2,'0')}</span><span class="sp"></span>
+        <button class="icon" data-a="up" title="Lên">↑</button><button class="icon" data-a="down" title="Xuống">↓</button>
+        <button class="icon danger" data-a="del" title="Xoá dự án">Xoá</button></div>
+      <div class="grid">
+        <div class="f"><label>Tên dự án</label><input type="text" data-k="title" value="${esc(p.title)}" placeholder="VD: Triton Crown"></div>
+        <div class="f"><label>Mô tả ngắn</label><input type="text" data-k="meta" value="${esc(p.meta)}" placeholder="Brand film · Khách hàng · 2026"></div>
+        <div class="f full"><label>Vai trò / hạng mục</label><input type="text" data-k="roles" value="${esc(p.roles.join(', '))}" placeholder="Concept, Art direction, Motion"><div class="hint">Cách nhau bằng dấu phẩy.</div></div>
+        <div class="f full"><label>Ảnh <span style="text-transform:none;font-weight:500">(ảnh đầu tiên là ảnh bìa)</span></label><div class="imgs"></div></div>
+      </div>`;
+    const imgs=el.querySelector('.imgs');
+    p.images.forEach((path,j)=>{
+      const im=document.createElement('div');im.className='im';
+      im.innerHTML=`<div class="th">Đang tải…</div>${j===0?'<span class="cover">BÌA</span>':''}${localFiles[path]?'<span class="new">CẦN UP</span>':''}
+        <div class="tools">${j>0?'<button data-b="left" title="Đưa lên trước">←</button>':''}<button data-b="rm" title="Bỏ ảnh">✕</button></div>
+        <input type="text" value="${esc(path)}" title="Đường dẫn ảnh">`;
+      const th=im.querySelector('.th'),probe=new Image();
+      probe.onload=()=>{th.textContent='';th.style.backgroundImage=`url("${srcOf(path)}")`;};
+      probe.onerror=()=>{th.classList.add('bad');th.textContent='Không thấy ảnh — kiểm tra tên file hoặc up ảnh vào work/';};
+      probe.src=srcOf(path);
+      im.querySelector('input').addEventListener('change',e=>{p.images[j]=e.target.value.trim();if(!p.images[j])p.images.splice(j,1);save();render();});
+      im.querySelector('[data-b=rm]').onclick=()=>{p.images.splice(j,1);save();render();};
+      const lb=im.querySelector('[data-b=left]');if(lb)lb.onclick=()=>{[p.images[j-1],p.images[j]]=[p.images[j],p.images[j-1]];save();render();};
+      imgs.appendChild(im);
+    });
+    const drop=document.createElement('label');drop.className='drop';
+    drop.innerHTML='+ Kéo thả ảnh<br>hoặc bấm để chọn<input type="file" accept="image/*" multiple hidden>';
+    const addFiles=files=>{[...files].filter(f=>f.type.startsWith('image/')).forEach(f=>{
+      const path='work/'+slug(f.name);localFiles[path]={url:URL.createObjectURL(f),file:f};
+      if(!p.images.includes(path))p.images.push(path);
+      if(f.size>600*1024)toast(`"${f.name}" hơi nặng (${(f.size/1024|0)}KB) — nên nén dưới 300KB`);
+    });save();render();};
+    drop.querySelector('input').onchange=e=>addFiles(e.target.files);
+    drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
+    drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+    drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files);});
+    imgs.appendChild(drop);
+    el.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{
+      const k=inp.dataset.k;p[k]=k==='roles'?inp.value.split(',').map(s=>s.trim()).filter(Boolean):inp.value;save();}));
+    el.querySelector('[data-a=up]').onclick=()=>{if(i>0){[state.projects[i-1],state.projects[i]]=[state.projects[i],state.projects[i-1]];save();render();}};
+    el.querySelector('[data-a=down]').onclick=()=>{if(i<state.projects.length-1){[state.projects[i+1],state.projects[i]]=[state.projects[i],state.projects[i+1]];save();render();}};
+    el.querySelector('[data-a=del]').onclick=()=>{if(confirm(`Xoá dự án "${p.title||'chưa đặt tên'}"?`)){state.projects.splice(i,1);save();render();}};
+    L.appendChild(el);
+  });
+  renderCode();
+}
+
+function buildJS(){
+  const J=v=>JSON.stringify(v);
+  const items=state.projects.filter(p=>p.title.trim()).map(p=>`    {
+      title:  ${J(p.title.trim())},
+      meta:   ${J(p.meta.trim())},
+      roles:  [${p.roles.map(J).join(', ')}],
+      images: [${p.images.map(J).join(', ')}]
+    }`).join(',\n');
+  return `/* =============================================================
+   ✏️  DỰ ÁN CỦA MONTAGE — CẬP NHẬT Ở ĐÂY
+   -------------------------------------------------------------
+   File này quyết định các hình trên QUẢ CẦU (Universe) và phần
+   SELECTED WORK. Không cần đụng vào index.html.
+
+   Cách dễ nhất: mở trang  editor.html  (trình chỉnh sửa có giao
+   diện), điền thông tin, bấm "Tải projects.js" rồi thay file này.
+
+   Hoặc sửa tay:
+   1. Up ảnh vào thư mục  work/  (ảnh ngang, JPG ~1200x900, < 300KB)
+   2. Mỗi dự án là một khối { ... } bên dưới:
+        title  : tên dự án
+        meta   : dòng mô tả ngắn (loại hình · khách hàng · năm)
+        roles  : các việc Montage đã làm
+        images : đường dẫn ảnh, ví dụ ["work/triton-1.jpg","work/triton-2.jpg"]
+                 Ảnh đầu tiên là ảnh bìa. Để trống [] = dùng hình minh hoạ tạm.
+   3. Thêm dự án: copy một khối { ... }, dán thêm, sửa nội dung.
+      Xoá dự án: xoá cả khối { ... } đó.
+      Nhớ dấu phẩy giữa các khối, và đặt chữ trong dấu "ngoặc kép".
+   ============================================================= */
+
+window.MONTAGE_CONFIG = {
+
+  // true  = phủ ảnh theo tông xanh Montage (đồng bộ màu cả quả cầu)
+  // false = giữ nguyên màu gốc của ảnh
+  tintBlue: ${state.tintBlue},
+
+  projects: [
+${items}
+  ]
+};
+`;
+}
+function renderCode(){
+  $('#code').value=buildJS();
+  const pending=Object.keys(localFiles).filter(k=>state.projects.some(p=>p.images.includes(k)));
+  $('#uplBox').innerHTML=pending.length
+    ? `<b>① Up ${pending.length} ảnh mới vào thư mục work/</b> — dùng nút “Tải ảnh đã đổi tên” để có đúng tên file:<ul>${pending.map(k=>`<li><code>${esc(k)}</code></li>`).join('')}</ul>
+       <div style="margin-top:8px"><button id="dlImgs">⬇ Tải ảnh đã đổi tên</button></div>
+       <div style="margin-top:10px"><b>② Thay file projects.js</b> bằng file tải từ nút “Tải projects.js” (hoặc dán code bên dưới).</div>`
+    : `<b>① Ảnh:</b> tất cả ảnh đang dùng đã có sẵn trên trang (hoặc đang để hình minh hoạ tạm).<br><b>② Thay file projects.js</b> bằng file tải từ nút “Tải projects.js” (hoặc dán code bên dưới).`;
+  const b=$('#dlImgs');if(b)b.onclick=()=>pending.forEach((k,i)=>setTimeout(()=>dl(localFiles[k].file,k.split('/').pop()),i*250));
+}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
+
+$('#tint').onchange=e=>{state.tintBlue=e.target.checked;save();};
+$('#addProj').onclick=()=>{state.projects.push({title:'',meta:'',roles:[],images:[]});save();render();
+  const all=document.querySelectorAll('.proj');all[all.length-1].scrollIntoView({behavior:'smooth',block:'center'});all[all.length-1].querySelector('input').focus();};
+$('#download').onclick=()=>{dl(new Blob([buildJS()],{type:'text/javascript'}),'projects.js');toast('Đã tải projects.js');};
+$('#copy').onclick=()=>{navigator.clipboard.writeText(buildJS()).then(()=>toast('Đã copy code'),()=>{$('#code').select();document.execCommand('copy');toast('Đã copy code');});};
+$('#reset').onclick=()=>{if(confirm('Bỏ bản nháp và tải lại nội dung đang có trên trang?')){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}load();render();toast('Đã tải lại từ projects.js');}};
+$('#preview').onclick=()=>{
+  const cfg={tintBlue:state.tintBlue,projects:state.projects.filter(p=>p.title.trim()).map(p=>({...p,images:p.images.map(srcOf)}))};
+  try{localStorage.setItem(PREVIEW_KEY,JSON.stringify(cfg));}catch(e){toast('Trình duyệt chặn lưu tạm — không xem thử được');return;}
+  window.open('index.html?preview','montage-preview');
+};
+
+load();render();
+</script>
+</body>
+</html>

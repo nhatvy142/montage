@@ -360,31 +360,29 @@ section{position:relative;min-height:100vh;padding:120px clamp(20px,9vw,160px)}
   </section>
 </main>
 
+<script src="projects.js"></script>
 <script>
 /* =========================================================
-   PROJECTS — edit titles / roles here, swap svg for <img>
+   PROJECTS — nội dung nằm trong projects.js (hoặc dùng editor.html)
    ========================================================= */
-/* =========================================================
-   ✏️  EDIT YOUR PORTFOLIO HERE
-   ---------------------------------------------------------
-   images: list of your photos for that project (landscape,
-           ~1200x900 JPG). Put the files next to index.html,
-           e.g. in a folder named "work", then list them:
-           images:["work/triton-1.jpg","work/triton-2.jpg"]
-   Leave images:[] to use the placeholder illustration.
-   Add a project = copy one line { ... }, and change it.
-   ========================================================= */
-const DUOTONE_BLUE = true;   // true = tint photos Montage blue, false = original colours
-
-const PROJECTS = [
-  {title:"Triton Crown",       meta:"Brand film · Phú Mỹ Hưng · 2026", roles:["Script development","AI visual production","Scene direction"], images:[], art:tritonArt()},
-  {title:"Animas Trio",        meta:"Packaging · Zodiac gift box",     roles:["Concept","Hexagonal dieline","Illustration","3D mockup"],       images:[], art:animasArt()},
-  {title:"SuperBrain Edition", meta:"Packaging & app UI concept",      roles:["Packaging concept","App UI (Figma)","Design coordination"],   images:[], art:superArt()},
-  {title:"Đường Đua Săn Lộc",  meta:"Campaign video · Tết 2027",       roles:["Video production","Motion & edit","Story adaptation"],        images:[], art:locArt()},
-  {title:"FRENZ Brainband",    meta:"Product imagery · Neurotech",     roles:["Art direction","AI product renders","Prompt design"],         images:[], art:frenzArt()},
-  {title:"CES 2026",           meta:"Event content · Las Vegas",       roles:["Social recap","Press video scripts","Media tracking"],        images:[], art:cesArt()}
-];
-/* ========================================================= */
+let CFG = window.MONTAGE_CONFIG || {};
+/* editor.html → "Xem thử": dùng bản nháp thay cho projects.js */
+if (/[?&]preview\b/.test(location.search)) {
+  try { const d = JSON.parse(localStorage.getItem('montage-preview')); if (d) { CFG = d;
+    addEventListener('DOMContentLoaded', () => { const b = document.createElement('div');
+      b.textContent = 'Bản xem thử — chưa đăng'; b.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;background:#000d30;color:#e3f5ff;font:600 12px Montserrat,sans-serif;padding:7px 14px;border-radius:999px;pointer-events:none';
+      document.body.appendChild(b); }); } } catch (e) {}
+}
+const DUOTONE_BLUE = CFG.tintBlue !== false;
+const ARTS = [tritonArt, animasArt, superArt, locArt, frenzArt, cesArt];
+const toList = v => Array.isArray(v) ? v : (v ? String(v).split(',') : []);
+let PROJECTS = toList(CFG.projects).filter(p => p && p.title).map((p, i) => ({
+  title: String(p.title), meta: String(p.meta || ''),
+  roles: toList(p.roles).map(r => String(r).trim()).filter(Boolean),
+  images: toList(p.images).map(u => String(u).trim()).filter(Boolean),
+  art: ARTS[i % ARTS.length]()
+}));
+if (!PROJECTS.length) PROJECTS = [{title:'Montage.', meta:'Portfolio coming soon', roles:[], images:[], art:ARTS[0]()}];
 
 function tritonArt(){
   let win="";
@@ -635,6 +633,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();velLoop();
   const sphere=document.getElementById('sphere'),stage=document.getElementById('stage'),sec=document.getElementById('orbit');
   const card=document.getElementById('oCard'),oImg=document.getElementById('oImg'),pill=document.getElementById('oPill'),cnt=document.getElementById('oCount');
   const N=PROJECTS.length, pad=n=>String(n).padStart(2,'0');
+  cnt.textContent='00 / '+pad(N);
   let R=300,imgs=[],tiles=[];
   const rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -674,7 +673,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();velLoop();
     }
   }
   Promise.all(PROJECTS.map(p=>p.images&&p.images.length
-    ? Promise.all(p.images.flatMap(u=>(DUOTONE_BLUE?LUTS:[LUTS[0]]).map(L=>duo(u,640,480,L,true)))).then(a=>a.filter(Boolean))
+    ? Promise.all(p.images.flatMap(u=>(DUOTONE_BLUE?LUTS:[LUTS[0]]).map(L=>duo(u,640,480,L,true)))).then(a=>a.filter(Boolean)).then(a=>a.length?a:Promise.all(LUTS.map(L=>duo(p.art,520,390,L))))
     : Promise.all(LUTS.map(L=>duo(p.art,520,390,L))))).then(r=>{imgs=r;build();});
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>imgs.length&&build(),200);});
 
