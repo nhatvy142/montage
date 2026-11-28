@@ -135,10 +135,12 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 
 /* clients */
 #clients{display:flex;flex-direction:column;justify-content:center}
-.wall{max-width:1200px;margin:40px auto 0;width:100%;display:flex;flex-wrap:wrap;gap:0}
-.wall span{font:800 clamp(26px,4.2vw,64px)/1.15 var(--sans);letter-spacing:-.04em;padding-right:.5em}
-.wall span:nth-child(even){font:italic 400 clamp(28px,4.4vw,68px)/1.15 var(--serif);letter-spacing:-.01em}
-.seen{max-width:1200px;margin:80px auto 0;width:100%;display:flex;gap:40px;flex-wrap:wrap;align-items:baseline;font:500 15px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.clients-grid{max-width:1080px;margin:48px auto 0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(48px,6vw,88px) clamp(28px,5vw,80px)}
+.client h3{font:600 clamp(20px,1.9vw,28px)/1.15 var(--sans);letter-spacing:.005em;text-transform:uppercase;margin-bottom:18px}
+.client p{font:400 clamp(15px,1.1vw,17px)/1.6 var(--sans);max-width:32ch;opacity:.82}
+@media (max-width:1000px){.clients-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.clients-grid{grid-template-columns:1fr;gap:40px}}
+.seen{max-width:1080px;margin:80px auto 0;width:100%;display:flex;gap:40px;flex-wrap:wrap;align-items:baseline;font:500 15px var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .seen em{font:italic 16px var(--serif);text-transform:none;letter-spacing:0;opacity:.75}
 
 /* contact */
@@ -334,11 +336,9 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 
   <!-- 6 -->
   <section id="clients" data-theme="clients" data-name="Worked with">
-    <span class="label reveal" style="max-width:1200px;margin:0 auto 0;width:100%">(Worked alongside)</span>
-    <div class="wall reveal">
-      <span>FRENZ Brainband</span><span>Earable Neuroscience</span><span>Tonino Lamborghini</span><span>Triton Crown</span><span>Creasia</span><span>Kinh Đô</span>
-    </div>
-    <div class="seen reveal"><em>Spotted at</em><span>CES 2026</span><span>Phú Mỹ Hưng</span><span>Tết 2027 campaign</span></div>
+    <span class="label reveal" style="max-width:1080px;margin:0 auto 0;width:100%">(Worked alongside)</span>
+    <div class="clients-grid" id="clientsGrid"></div>
+    <div class="seen reveal"><em>Spotted at</em><span>CES 2023</span><span>CES 2025</span><span>CES 2026</span><span>Phú Mỹ Hưng</span></div>
   </section>
 
   <!-- 7 -->
@@ -361,6 +361,7 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 </main>
 
 <script src="projects.js"></script>
+<script src="clients.js"></script>
 <script>
 /* =========================================================
    PROJECTS: nội dung nằm trong projects.js (hoặc dùng editor.html)
@@ -384,6 +385,13 @@ let PROJECTS = toList(CFG.projects).filter(p => p && p.title).map((p, i) => ({
   images: toList(p.images).map(u => String(u).trim()).filter(Boolean),
   art: (ART_BY_NAME.find(([re]) => re.test(p.title)) || [0, ARTS[i % ARTS.length]])[1]()
 }));
+/* Worked with: nội dung nằm trong clients.js */
+(function(){
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const list = (window.MONTAGE_CLIENTS || []).filter(c => c && c.name);
+  document.getElementById('clientsGrid').innerHTML = list.map(c =>
+    `<div class="client reveal"><h3>${esc(c.name)}</h3><p>${esc(c.text || '')}</p></div>`).join('');
+})();
 if (!PROJECTS.length) PROJECTS = [{title:'Montage.', meta:'Portfolio coming soon', roles:[], images:[], art:ARTS[0]()}];
 
 function tritonArt(){
