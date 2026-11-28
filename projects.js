@@ -82,6 +82,30 @@ window.MONTAGE_CONFIG = {
       images: ["work/abcsport-1.jpg"]
     },
     {
+      title:  "Việt Nam Ơi! Đánh Bay Covid",
+      meta:   "PR & music video · Minh Beta x Ministry of Health · 2020",
+      roles:  ["Sponsor proposal & PR plan", "MV production liaison", "TikTok & Metub viral push"],
+      images: ["work/covid-1.jpg", "work/covid-2.jpg"]
+    },
+    {
+      title:  "VinSmart Factory",
+      meta:   "Factory introduction film · VinSmart, Hòa Lạc",
+      roles:  ["Production team lead", "Pre-shoot & shoot", "Client liaison to final cut"],
+      images: ["work/vinsmart-1.jpg", "work/vinsmart-2.jpg"]
+    },
+    {
+      title:  "Digital Transformation Series",
+      meta:   "3-episode video series · Chuyển Đổi Số Việt Nam",
+      roles:  ["Production", "Animation", "Editing"],
+      images: ["work/digital-1.jpg", "work/digital-2.jpg"]
+    },
+    {
+      title:  "Malta Citizenship by Investment",
+      meta:   "Event creative · WAHAAT",
+      roles:  ["Event creative concept", "Design & delivery", "POSM art standards"],
+      images: ["work/malta-1.jpg"]
+    },
+    {
       title:  "Triton Crown",
       meta:   "Brand film · Phú Mỹ Hưng · 2026",
       roles:  ["Script development", "AI visual production", "Scene direction"],
