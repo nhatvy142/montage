@@ -163,8 +163,8 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 
 
 /* orbit sphere */
-#orbit{padding:0;height:280vh}
-.orbit-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#orbit{padding:0;height:100vh;min-height:620px}
+.orbit-pin{position:relative;height:100%;overflow:hidden}
 .stage{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 50%;cursor:grab;touch-action:pan-y}
 .stage.drag{cursor:grabbing}
 .sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
@@ -723,8 +723,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
       ry+=vy;rx=Math.max(-35,Math.min(35,rx+vx));
       if(!drag)rx+=((-6+my*-14)-rx)*.03;
     }
-    const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-    const target=(innerWidth<820?1:.92)+p*.9+burst*.15;scale+=(target-scale)*.08;
+    const target=(innerWidth<820?1:.92)+burst*.15; /* no scroll zoom */scale+=(target-scale)*.08;
     sphere.style.transform=`scale3d(${scale},${scale},${scale}) rotateX(${rx}deg) rotateY(${ry+mx*10}deg)`;
     requestAnimationFrame(loop);
   }
