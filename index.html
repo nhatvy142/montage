@@ -117,7 +117,17 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 .o-play{display:none;z-index:3;cursor:pointer}
 .o-card.vid.full .o-play{display:block}
 .o-play:hover{transform:scale(1.1);background:#024cff}
-.o-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000}
+.yt-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,13,48,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.yt-modal.open{opacity:1;visibility:visible}
+.yt-box{width:min(100%,1120px,calc((100vh - 140px) * 16 / 9))}
+.yt-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px;color:#fff;font:500 14px var(--sans)}
+.yt-meta span{font:400 20px var(--serif)}
+.yt-meta a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font-weight:600;font-size:13px}
+.yt-meta a:hover{color:var(--blue-soft)}
+.yt-close{position:absolute;top:22px;right:24px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:none;color:#fff;font:400 16px/1 var(--sans);cursor:pointer;transition:background .3s}
+.yt-close:hover{background:rgba(255,255,255,.15)}
 .o-card.playing .info,.o-card.playing .o-play{display:none}
 .yt-link{pointer-events:auto;font:600 12px var(--sans);letter-spacing:.02em;font-style:normal;text-decoration:underline;text-underline-offset:3px;color:inherit;opacity:1;white-space:nowrap}
 .yt-link:hover{color:var(--blue)}
@@ -279,6 +289,11 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 </nav>
 
 <ol id="index"></ol>
+<div class="yt-modal" id="ytModal" aria-hidden="true" role="dialog" aria-label="Video player">
+  <button class="yt-close" id="ytClose" aria-label="Close video">✕</button>
+  <div class="yt-box"><div class="yt-frame" id="ytFrame"></div>
+    <div class="yt-meta"><span id="ytTitle"></span><a id="ytOpen" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
+</div>
 <div class="o-card" id="oCard"><div class="img" id="oImg"></div><button class="o-play" id="oPlay" aria-label="Play video"></button><div class="info"><h3 id="oTitle"></h3><p id="oMeta"></p><a class="yt-link" id="oYT" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
 
 <main>
@@ -634,8 +649,17 @@ function ytFrame(id,title){const f=document.createElement('iframe');
   f.referrerPolicy='strict-origin-when-cross-origin';
   f.title=title;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';f.allowFullscreen=true;return f;}
 const ytWatch=id=>`https://www.youtube.com/watch?v=${id}`;
-function playVideo(i){const s=slides[i],id=PROJECTS[i].video;if(!id||s.querySelector('iframe'))return;
-  s.appendChild(ytFrame(id,PROJECTS[i].title));media.classList.add('playing');}
+/* videos play in a lightbox above the page (no transform / clip-path parents: avoids black frames) */
+const ytModal=document.getElementById('ytModal'),ytBox=document.getElementById('ytFrame');
+function openVideo(id,title){if(!id)return;ytBox.innerHTML='';ytBox.appendChild(ytFrame(id,title));
+  document.getElementById('ytTitle').textContent=title;document.getElementById('ytOpen').href=ytWatch(id);
+  ytModal.classList.add('open');ytModal.setAttribute('aria-hidden','false');}
+function closeVideo(){if(!ytModal.classList.contains('open'))return;ytModal.classList.remove('open');ytModal.setAttribute('aria-hidden','true');
+  setTimeout(()=>{if(!ytModal.classList.contains('open'))ytBox.innerHTML='';},350);}
+document.getElementById('ytClose').addEventListener('click',closeVideo);
+ytModal.addEventListener('click',e=>{if(e.target===ytModal)closeVideo();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo();});
+function playVideo(i){openVideo(PROJECTS[i].video,PROJECTS[i].title);}
 setWork(0);
 document.getElementById('wPrev').addEventListener('click',()=>setWork(wIdx-1));
 document.getElementById('wNext').addEventListener('click',()=>setWork(wIdx+1));
@@ -787,8 +811,8 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   }
   let cardVideo='',cardTitle='';
   document.getElementById('oYT').addEventListener('click',e=>e.stopPropagation());
-  document.getElementById('oPlay').addEventListener('click',e=>{e.stopPropagation();if(!cardVideo||card.querySelector('iframe'))return;
-    card.appendChild(ytFrame(cardVideo,cardTitle));card.classList.add('playing');});
+  document.getElementById('oPlay').addEventListener('click',e=>{e.stopPropagation();if(!cardVideo)return;
+    openVideo(cardVideo,cardTitle);});
   function hide(){
     if(selIdx<0)return;
     card.querySelectorAll('iframe').forEach(f=>f.remove());card.classList.remove('playing');
