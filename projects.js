@@ -8,7 +8,7 @@
    diện), điền thông tin, bấm "Tải projects.js" rồi thay file này.
 
    Hoặc sửa tay:
-   1. Up ảnh vào thư mục  work/  (ảnh ngang, JPG ~1200x900, < 300KB)
+   1. Up ảnh vào thư mục  work/  (ảnh ngang, JPG 16:9 ~1600x900, < 300KB)
    2. Mỗi dự án là một khối { ... } bên dưới:
         title  : tên dự án
         meta   : dòng mô tả ngắn (loại hình · khách hàng · năm)

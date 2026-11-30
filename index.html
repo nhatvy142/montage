@@ -97,7 +97,7 @@ section{position:relative;min-height:100vh;padding:120px clamp(20px,9vw,160px)}
 /* featured work: centered column, horizontal slider */
 #work{padding:0;min-height:100vh}
 .work-pin{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,22px);padding:96px 20px 30px;overflow:hidden}
-.media{position:relative;order:1;width:min(44vw,640px,calc((100vh - 390px) * 4 / 3));min-width:280px;aspect-ratio:4/3;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.media{position:relative;order:1;width:min(62vw,980px,calc((100vh - 390px) * 16 / 9));min-width:280px;aspect-ratio:16/9;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .media.dragging{cursor:grabbing}
 .media .warp{position:absolute;inset:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,13,48,.45)}
 body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
@@ -121,7 +121,7 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 .w-roles div.on span:nth-child(4){transition-delay:.24s}
 .thumbs{order:4;position:relative;display:flex;flex-direction:row;gap:8px;max-width:calc(100vw - 40px);overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .thumbs::-webkit-scrollbar{display:none}
-.thumbs button{position:relative;flex:0 0 auto;width:42px;height:30px;border:0;padding:0;cursor:pointer;background:none;opacity:.55;transition:opacity .3s}
+.thumbs button{position:relative;flex:0 0 auto;width:48px;height:27px;border:0;padding:0;cursor:pointer;background:none;opacity:.55;transition:opacity .3s}
 .thumbs button.on{opacity:1}
 .thumbs button::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .4s}
 .thumbs button.on::before{transform:scaleX(1)}
@@ -163,8 +163,8 @@ body.tint .media svg,body.tint .thumbs svg{filter:url(#duo)}
 
 
 /* orbit sphere */
-#orbit{padding:0;height:280vh}
-.orbit-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#orbit{padding:0;height:100vh;min-height:620px}
+.orbit-pin{position:relative;height:100%;overflow:hidden}
 .stage{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 50%;cursor:grab;touch-action:pan-y}
 .stage.drag{cursor:grabbing}
 .sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
@@ -723,14 +723,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
       ry+=vy;rx=Math.max(-35,Math.min(35,rx+vx));
       if(!drag)rx+=((-6+my*-14)-rx)*.03;
     }
-    const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-    const target=(innerWidth<820?1:.92)+p*.9+burst*.15;scale+=(target-scale)*.08;
+    const target=(innerWidth<820?1:.92)+burst*.15; /* no scroll zoom */scale+=(target-scale)*.08;
     sphere.style.transform=`scale3d(${scale},${scale},${scale}) rotateX(${rx}deg) rotateY(${ry+mx*10}deg)`;
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
-  function fit(){const w=Math.min(innerWidth*.84,780),h=w*.66;return{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h};}
+  function fit(){const w=Math.min(innerWidth*.84,880,(innerHeight*.8)*16/9),h=w*9/16;return{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h};}
   function setBox(b){Object.assign(card.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});}
   function show(idx){
     const T=tiles[idx],P=PROJECTS[T.pi],b=T.el.getBoundingClientRect();

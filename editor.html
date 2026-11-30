@@ -48,14 +48,14 @@ label.tog{display:inline-flex;gap:8px;align-items:center;font-weight:500;font-si
 .hint{font-size:12px;color:var(--muted);margin-top:4px}
 .imgs{display:flex;flex-wrap:wrap;gap:10px}
 .im{position:relative;width:150px}
-.im .th{width:150px;height:112px;border-radius:10px;background:var(--breeze) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;padding:6px;overflow:hidden}
+.im .th{width:150px;height:84px;border-radius:10px;background:var(--breeze) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;padding:6px;overflow:hidden}
 .im .th.bad{background-image:none!important;border-color:#f3c4c7;color:var(--danger)}
 .im input{width:100%;margin-top:6px;font:500 12px "Montserrat",sans-serif;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--paper);color:var(--midnight)}
 .im .tools{position:absolute;top:6px;right:6px;display:flex;gap:4px}
 .im .tools button{padding:2px 7px;font-size:12px;background:rgba(255,255,255,.92);border-color:transparent;color:var(--midnight)}
 .im .cover{position:absolute;top:6px;left:6px;background:var(--cobalt);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;letter-spacing:.05em}
-.im .new{position:absolute;left:6px;top:86px;background:var(--cerulean);color:var(--midnight);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
-.drop{text-transform:none!important;letter-spacing:0!important;width:150px;height:112px;border:1.5px dashed var(--cerulean);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--cobalt);font-size:12px;font-weight:600;cursor:pointer;padding:8px;background:var(--paper)}
+.im .new{position:absolute;left:6px;top:58px;background:var(--cerulean);color:var(--midnight);font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.drop{text-transform:none!important;letter-spacing:0!important;width:150px;height:84px;border:1.5px dashed var(--cerulean);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--cobalt);font-size:12px;font-weight:600;cursor:pointer;padding:8px;background:var(--paper)}
 .drop.over{background:var(--breeze);border-color:var(--cobalt)}
 .add{width:100%;padding:16px;border-style:dashed;justify-content:center;border-radius:16px;font-size:14px}
 .out{margin:28px 0 60px}
@@ -78,7 +78,7 @@ textarea{width:100%;height:260px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,mon
 
 <div class="wrap">
   <div class="steps">
-    <div class="step"><b>1</b>Điền dự án &amp; thêm ảnh<p>Kéo thả ảnh vào ô xanh. Ảnh ngang, JPG ~1200×900, dưới 300KB là đẹp nhất.</p></div>
+    <div class="step"><b>1</b>Điền dự án &amp; thêm ảnh<p>Kéo thả ảnh vào ô xanh. Ảnh ngang, JPG 16:9 ~1600×900, dưới 300KB là đẹp nhất.</p></div>
     <div class="step"><b>2</b>Xem thử<p>Bấm <em>Xem thử trên trang</em> để thấy quả cầu với ảnh mới trước khi đăng.</p></div>
     <div class="step"><b>3</b>Đăng lên GitHub<p>Up ảnh mới vào thư mục <code>work/</code>, rồi thay file <code>projects.js</code> bằng file vừa tải. Trang tự cập nhật sau ~1 phút.</p></div>
   </div>
@@ -203,7 +203,7 @@ function buildJS(){
    diện), điền thông tin, bấm "Tải projects.js" rồi thay file này.
 
    Hoặc sửa tay:
-   1. Up ảnh vào thư mục  work/  (ảnh ngang, JPG ~1200x900, < 300KB)
+   1. Up ảnh vào thư mục  work/  (ảnh ngang, JPG 16:9 ~1600x900, < 300KB)
    2. Mỗi dự án là một khối { ... } bên dưới:
         title  : tên dự án
         meta   : dòng mô tả ngắn (loại hình · khách hàng · năm)

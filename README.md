@@ -15,7 +15,7 @@ Toàn bộ dự án nằm trong **một file duy nhất: `projects.js`**. Không
 5. Commit. Trang tự cập nhật sau khoảng 1 phút.
 
 ### Cách 2: sửa tay
-1. Up ảnh vào `work/` (ảnh ngang, JPG ~1200×900, dưới 300KB).
+1. Up ảnh vào `work/` (ảnh ngang, JPG 16:9 ~1600×900, dưới 300KB).
 2. Mở `projects.js`, sửa/ thêm các khối `{ title, meta, roles, images }`.
    Ảnh đầu tiên trong `images` là ảnh bìa. Để `images: []` sẽ dùng hình minh hoạ tạm.
 3. `tintBlue: true` phủ ảnh theo tông xanh Montage; `false` giữ màu gốc.
