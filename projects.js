@@ -15,6 +15,9 @@
         roles  : các việc Montage đã làm
         images : đường dẫn ảnh, ví dụ ["work/triton-1.jpg","work/triton-2.jpg"]
                  Ảnh đầu tiên là ảnh bìa. Để trống [] = dùng hình minh hoạ tạm.
+        video  : (không bắt buộc) link YouTube, ví dụ "https://www.youtube.com/watch?v=xxxxxxxxxxx"
+                 Có video thì ảnh hiện nút ▶, bấm vào là phát clip ngay trong khung.
+                 Có video mà images để trống [] thì tự lấy thumbnail của YouTube.
    3. Thêm dự án: copy một khối { ... }, dán thêm, sửa nội dung.
       Xoá dự án: xoá cả khối { ... } đó.
       Nhớ dấu phẩy giữa các khối, và đặt chữ trong dấu "ngoặc kép".
@@ -85,19 +88,22 @@ window.MONTAGE_CONFIG = {
       title:  "Việt Nam Ơi! Đánh Bay Covid",
       meta:   "PR & music video · Minh Beta x Ministry of Health · 2020",
       roles:  ["Sponsor proposal & PR plan", "MV production liaison", "TikTok & Metub viral push"],
-      images: ["work/covid-1.jpg", "work/covid-2.jpg"]
+      images: ["work/covid-1.jpg", "work/covid-2.jpg"],
+      video:  "https://www.youtube.com/watch?v=tSiK7U46PfA"
     },
     {
       title:  "VinSmart Factory",
       meta:   "Factory introduction film · VinSmart, Hòa Lạc",
       roles:  ["Production team lead", "Pre-shoot & shoot", "Client liaison to final cut"],
-      images: ["work/vinsmart-1.jpg", "work/vinsmart-2.jpg"]
+      images: ["work/vinsmart-1.jpg", "work/vinsmart-2.jpg"],
+      video:  "https://www.youtube.com/watch?v=3CHuY9yskOE"
     },
     {
       title:  "Digital Transformation Series",
       meta:   "3-episode video series · Chuyển Đổi Số Việt Nam",
       roles:  ["Production", "Animation", "Editing"],
-      images: ["work/digital-1.jpg", "work/digital-2.jpg"]
+      images: ["work/digital-1.jpg", "work/digital-2.jpg"],
+      video:  "https://www.youtube.com/watch?v=0lFOsYvB4zM"
     },
     {
       title:  "Malta Citizenship by Investment",
@@ -115,7 +121,8 @@ window.MONTAGE_CONFIG = {
       title:  "SuperBrain Edition",
       meta:   "Packaging & app UI concept",
       roles:  ["Packaging concept", "App UI (Figma)", "Design coordination"],
-      images: []
+      images: ["work/superbrain-1.jpg"],
+      video:  "https://www.youtube.com/watch?v=-HMeH0YAFMk"
     },
     {
       title:  "Đường Đua Săn Lộc",

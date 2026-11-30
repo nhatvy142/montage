@@ -125,7 +125,7 @@ function load(){
   try{d=JSON.parse(localStorage.getItem(DRAFT_KEY));}catch(e){}
   const src=d||window.MONTAGE_CONFIG||{tintBlue:true,projects:[]};
   state={tintBlue:src.tintBlue!==false,projects:(src.projects||[]).map(p=>({
-    title:p.title||'',meta:p.meta||'',roles:Array.isArray(p.roles)?p.roles.slice():[],images:Array.isArray(p.images)?p.images.slice():[]}))};
+    title:p.title||'',meta:p.meta||'',roles:Array.isArray(p.roles)?p.roles.slice():[],images:Array.isArray(p.images)?p.images.slice():[],video:p.video||''}))};
 }
 function save(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(state));}catch(e){} renderCode();}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800);}
@@ -146,6 +146,7 @@ function render(){
         <div class="f"><label>Tên dự án</label><input type="text" data-k="title" value="${esc(p.title)}" placeholder="VD: Triton Crown"></div>
         <div class="f"><label>Mô tả ngắn</label><input type="text" data-k="meta" value="${esc(p.meta)}" placeholder="Brand film · Khách hàng · 2026"></div>
         <div class="f full"><label>Vai trò / hạng mục</label><input type="text" data-k="roles" value="${esc(p.roles.join(', '))}" placeholder="Concept, Art direction, Motion"><div class="hint">Cách nhau bằng dấu phẩy.</div></div>
+        <div class="f full"><label>Link YouTube <span style="text-transform:none;font-weight:500">(không bắt buộc)</span></label><input type="text" data-k="video" value="${esc(p.video||'')}" placeholder="https://www.youtube.com/watch?v=..."><div class="hint">Có link thì ảnh hiện nút ▶, bấm vào là phát clip. Không có ảnh thì tự lấy thumbnail YouTube.</div></div>
         <div class="f full"><label>Ảnh <span style="text-transform:none;font-weight:500">(ảnh đầu tiên là ảnh bìa)</span></label><div class="imgs"></div></div>
       </div>`;
     const imgs=el.querySelector('.imgs');
@@ -191,7 +192,8 @@ function buildJS(){
       title:  ${J(p.title.trim())},
       meta:   ${J(p.meta.trim())},
       roles:  [${p.roles.map(J).join(', ')}],
-      images: [${p.images.map(J).join(', ')}]
+      images: [${p.images.map(J).join(', ')}]${(p.video||'').trim()?`,
+      video:  ${J(p.video.trim())}`:''}
     }`).join(',\n');
   return `/* =============================================================
    ✏️  DỰ ÁN CỦA MONTAGE · CẬP NHẬT Ở ĐÂY
@@ -210,6 +212,9 @@ function buildJS(){
         roles  : các việc Montage đã làm
         images : đường dẫn ảnh, ví dụ ["work/triton-1.jpg","work/triton-2.jpg"]
                  Ảnh đầu tiên là ảnh bìa. Để trống [] = dùng hình minh hoạ tạm.
+        video  : (không bắt buộc) link YouTube, ví dụ "https://www.youtube.com/watch?v=xxxxxxxxxxx"
+                 Có video thì ảnh hiện nút ▶, bấm vào là phát clip ngay trong khung.
+                 Có video mà images để trống [] thì tự lấy thumbnail của YouTube.
    3. Thêm dự án: copy một khối { ... }, dán thêm, sửa nội dung.
       Xoá dự án: xoá cả khối { ... } đó.
       Nhớ dấu phẩy giữa các khối, và đặt chữ trong dấu "ngoặc kép".
@@ -240,7 +245,7 @@ function renderCode(){
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
 
 $('#tint').onchange=e=>{state.tintBlue=e.target.checked;save();};
-$('#addProj').onclick=()=>{state.projects.push({title:'',meta:'',roles:[],images:[]});save();render();
+$('#addProj').onclick=()=>{state.projects.push({title:'',meta:'',roles:[],images:[],video:''});save();render();
   const all=document.querySelectorAll('.proj');all[all.length-1].scrollIntoView({behavior:'smooth',block:'center'});all[all.length-1].querySelector('input').focus();};
 $('#download').onclick=()=>{dl(new Blob([buildJS()],{type:'text/javascript'}),'projects.js');toast('Đã tải projects.js');};
 $('#copy').onclick=()=>{navigator.clipboard.writeText(buildJS()).then(()=>toast('Đã copy code'),()=>{$('#code').select();document.execCommand('copy');toast('Đã copy code');});};
