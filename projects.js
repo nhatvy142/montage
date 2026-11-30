@@ -121,7 +121,8 @@ window.MONTAGE_CONFIG = {
       title:  "SuperBrain Edition",
       meta:   "Packaging & app UI concept",
       roles:  ["Packaging concept", "App UI (Figma)", "Design coordination"],
-      images: []
+      images: ["work/superbrain-1.jpg"],
+      video:  "https://www.youtube.com/watch?v=-HMeH0YAFMk"
     },
     {
       title:  "Đường Đua Săn Lộc",
